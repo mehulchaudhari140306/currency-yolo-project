@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Currency Detection</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        img {
+            margin-top: 20px;
+            border-radius: 10px;
+            width: 100%;
+            border: 2px solid #ccc;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .inactive {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>💵 Currency Detection System</h1>
+
+    <div class="container">
+
+        <!-- 📷 VIDEO FEED -->
+        <img src="{{ url_for('video_feed') }}">
+
+        <!-- 🔘 BUTTONS AT BOTTOM -->
+        <div class="buttons">
+            <button id="enBtn" class="inactive" onclick="loadScript('en')">English</button>
+            <button id="hiBtn" class="inactive" onclick="loadScript('hi')">Hindi</button>
+        </div>
+
+    </div>
+
+    <!-- 🔄 SCRIPT LOADER -->
+    <script>
+        let currentScript = null;
+
+        function loadScript(lang) {
+
+            // remove old script
+            if (currentScript) {
+                currentScript.remove();
+            }
+
+            // button highlight
+            document.getElementById("enBtn").classList.remove("active");
+            document.getElementById("hiBtn").classList.remove("active");
+
+            if (lang === "en") {
+                document.getElementById("enBtn").classList.add("active");
+            } else {
+                document.getElementById("hiBtn").classList.add("active");
+            }
+
+            // load script
+            let script = document.createElement("script");
+
+            script.src = (lang === "en")
+                ? "/static/main_en.js"
+                : "/static/main_hi.js";
+
+            document.body.appendChild(script);
+            currentScript = script;
+        }
+    </script>
+
+</body>
+</html>
